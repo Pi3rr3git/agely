@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "No hay habilidades que ordenar.",
   "Your profile could not be loaded. Please try again.": "No se pudo cargar tu perfil. Inténtalo de nuevo.",
   "Your skill ranking could not be saved. Please try again.": "No se pudo guardar el orden de tus habilidades. Inténtalo de nuevo.",
+  "Your changes could not be saved. Please try again.": "No se han podido guardar tus cambios. Vuelve a intentarlo.",
   "Demo, marketplace, and desktop downloads are easier to find.": "La demo, el mercado y las descargas para ordenador son más fáciles de encontrar.",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "Lectura más clara en móviles, fechas de gastos visibles y navegación con teclado más sencilla.",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "Si falla una acción sobre una propuesta, el botón conserva el foco del teclado para que puedas intentarlo de nuevo.",

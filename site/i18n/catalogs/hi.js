@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "क्रम तय करने के लिए कोई कौशल नहीं है।",
   "Your profile could not be loaded. Please try again.": "आपकी प्रोफ़ाइल लोड नहीं हो सकी। कृपया फिर से प्रयास करें।",
   "Your skill ranking could not be saved. Please try again.": "आपका कौशल क्रम सहेजा नहीं जा सका। कृपया फिर से प्रयास करें।",
+  "Your changes could not be saved. Please try again.": "आपके बदलाव सहेजे नहीं जा सके। कृपया फिर से कोशिश करें।",
   "Demo, marketplace, and desktop downloads are easier to find.": "डेमो, बाज़ार और कंप्यूटर के लिए डाउनलोड अब आसानी से मिलते हैं।",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "फ़ोन पर पढ़ना आसान है, खर्चों की तारीखें दिखाई देती हैं और कीबोर्ड से आगे बढ़ना सरल है।",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "अगर प्रस्ताव से जुड़ी कोई कार्रवाई विफल हो जाए, तो कीबोर्ड फ़ोकस बटन पर बना रहता है ताकि आप फिर से कोशिश कर सकें।",

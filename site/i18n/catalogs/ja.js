@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "順位を付けるスキルがありません。",
   "Your profile could not be loaded. Please try again.": "プロフィールを読み込めませんでした。もう一度お試しください。",
   "Your skill ranking could not be saved. Please try again.": "スキルの優先順位を保存できませんでした。もう一度お試しください。",
+  "Your changes could not be saved. Please try again.": "変更を保存できませんでした。もう一度お試しください。",
   "Demo, marketplace, and desktop downloads are easier to find.": "デモ、マーケットプレイス、パソコン向けのダウンロードを見つけやすくしました。",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "スマートフォンで読みやすくし、支出の日付を表示し、キーボードで操作しやすくしました。",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "提案の操作に失敗しても、キーボードのフォーカスはボタンに残るため、再試行できます。",

@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "Walang mga kasanayang aayusin.",
   "Your profile could not be loaded. Please try again.": "Hindi ma-load ang profile mo. Subukan muli.",
   "Your skill ranking could not be saved. Please try again.": "Hindi ma-save ang pagkakasunod-sunod ng mga kasanayan mo. Subukan muli.",
+  "Your changes could not be saved. Please try again.": "Hindi ma-save ang iyong mga pagbabago. Pakisubukan muli.",
   "Demo, marketplace, and desktop downloads are easier to find.": "Mas madaling makita ang demo, pamilihan, at mga download para sa computer.",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "Mas malinaw basahin sa telepono, nakikita ang mga petsa ng gastos, at mas madaling mag-navigate gamit ang keyboard.",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "Kung mabigo ang isang aksyon sa panukala, mananatili sa button ang focus ng keyboard para masubukan mo ulit.",

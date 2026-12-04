@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "没有可排序的技能。",
   "Your profile could not be loaded. Please try again.": "无法加载您的个人资料，请重试。",
   "Your skill ranking could not be saved. Please try again.": "无法保存您的技能排序，请重试。",
+  "Your changes could not be saved. Please try again.": "无法保存您的更改。请重试。",
   "Demo, marketplace, and desktop downloads are easier to find.": "演示、交易平台和桌面版下载更容易找到了。",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "手机上的文字更易阅读，支出日期清晰可见，键盘操作更方便。",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "如果对提案的操作失败，键盘焦点会留在按钮上，方便你重试。",

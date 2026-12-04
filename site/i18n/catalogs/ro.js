@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "Nu există competențe de ordonat.",
   "Your profile could not be loaded. Please try again.": "Profilul nu a putut fi încărcat. Încercați din nou.",
   "Your skill ranking could not be saved. Please try again.": "Ordinea competențelor nu a putut fi salvată. Încercați din nou.",
+  "Your changes could not be saved. Please try again.": "Modificările nu au putut fi salvate. Încercați din nou.",
   "Demo, marketplace, and desktop downloads are easier to find.": "Demonstrația, platforma de servicii și descărcările pentru calculator sunt mai ușor de găsit.",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "Lectură mai clară pe telefon, date vizibile pentru cheltuieli și navigare mai ușoară cu tastatura.",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "Dacă o acțiune asupra unei propuneri eșuează, butonul păstrează focalizarea de la tastatură, ca să poți încerca din nou.",

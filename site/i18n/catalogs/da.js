@@ -13,6 +13,7 @@ export default {
   "There are no skills to rank.": "Der er ingen færdigheder at rangere.",
   "Your profile could not be loaded. Please try again.": "Din profil kunne ikke indlæses. Prøv igen.",
   "Your skill ranking could not be saved. Please try again.": "Rangeringen af dine færdigheder kunne ikke gemmes. Prøv igen.",
+  "Your changes could not be saved. Please try again.": "Dine ændringer kunne ikke gemmes. Prøv igen.",
   "Demo, marketplace, and desktop downloads are easier to find.": "Demoen, markedspladsen og downloads til computeren er lettere at finde.",
   "Clearer reading on phones, visible expense dates, and easier keyboard navigation.": "Lettere læsning på telefoner, synlige udgiftsdatoer og nemmere tastaturnavigation.",
   "After a failed proposal action, the button keeps keyboard focus so you can retry.": "Hvis en handling på et forslag mislykkes, beholder knappen tastaturfokus, så du kan prøve igen.",

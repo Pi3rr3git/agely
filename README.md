@@ -15,7 +15,7 @@ This hackathon prototype follows Margaret, a retired procurement director, and D
 | [Published Mac downloads](https://agely.dev/releases/) | Release history and Apple silicon installers. |
 
 The native Rust/GPUI rewrite is an **unreleased developer preview**. The published v0.1.3
-installer still uses Tauri. To try GPUI, build this branch using the [native desktop guide](docs/desktop.md).
+installer still uses Tauri. To try GPUI, build from source using the [native desktop guide](docs/desktop.md).
 See the [changelog](CHANGELOG.md) for released and unreleased changes.
 
 ## The problem
@@ -129,10 +129,9 @@ Open `http://localhost:1420` to run the walkthrough in your browser. Browser mod
 
 For the native desktop walkthrough, use an Apple Silicon Mac, install Rust stable through
 [rustup](https://rustup.rs), and install Xcode Command Line Tools with `xcode-select --install`.
-Until the GPUI migration lands on `main`, switch to its preview branch, then run:
+Then run:
 
 ```sh
-git switch codex/agely-gpui
 bun run desktop
 ```
 

@@ -16,12 +16,10 @@ Use an Apple silicon Mac with [Bun](https://bun.sh), Rust stable installed throu
 From the repository root:
 
 ```sh
-git switch codex/agely-gpui
 bun install --frozen-lockfile
 bun run desktop
 ```
 
-The preview branch is needed while the migration has not landed on `main`.
 `bun run desktop` exports the shared assets and starts the native binary with Cargo.
 It does not start Vite or need a local web server. The first build compiles GPUI and its
 dependencies. Subsequent builds reuse `desktop/target/`.

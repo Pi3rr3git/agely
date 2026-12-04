@@ -12,7 +12,8 @@ called only from a button the person pressed; no agent output and no effect call
 | `chooseRole(role)` *explicit* | the account | Adds `expert` or `buyer` if missing and makes it active | |
 | `setName(name)` | the account | Stores what the person asks to be called (R13) | empty after trimming |
 | `saveProfileDraft(draft)` | the profile's owner | Stores an agent draft or an edit as `draft` or keeps `published` | not signed in; not the owner |
-| `publishProfile()` *explicit* | the owner | `draft → published` | fewer than 1 or more than 5 skills; an empty skill label |
+| `confirmSkillPriority(orderedSkillIds)` *explicit* | the profile's owner | Stores a complete 1-based ranking for the current skills | not signed in; no profile; missing, duplicate or unknown skill IDs |
+| `publishProfile()` *explicit* | the owner | `draft → published` | not signed in; no profile |
 | `unpublishProfile()` *explicit* | the owner | `published → draft` | |
 | `confirmPrice(range)` *explicit* | the owner | Stores the range and sets `priceConfirmed` | range invalid per `validateRange` |
 | `saveBriefDraft(draft)` | the brief's buyer | Stores as `draft` | not the buyer |
@@ -46,7 +47,7 @@ use cases above are implemented in `src/product/usecases/account.ts`.
 | --- | --- | --- |
 | `#/app` | anyone | Sign in, with the try-out notice (FR-027) and service status |
 | `#/app/home` | signed in | Role home: what to do next |
-| `#/app/expert/interview`, `/profile`, `/price` | expert | Story 1 |
+| `#/app/expert/interview`, `/profile`, `/skill-priority`, `/price` | expert | Story 1 |
 | `#/app/expert/inbox`, `/earnings` | expert | Stories 3 and 4 |
 | `#/app/buyer/brief`, `/match`, `/proposal` | buyer | Stories 2 and 3 |
 | `#/app/session/:id` | its buyer or expert | Story 3 |

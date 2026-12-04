@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n";
 import { displaySkillDescription, displaySkillLabel } from "../model/catalogue";
 import type { ExpertProfile, Skill } from "../model/types";
 import { href } from "../routes";
-import { myProfile, publishProfile, removeSkill, renameSkill, unpublishProfile } from "../usecases/profile";
+import { myProfile, removeSkill, renameSkill, unpublishProfile } from "../usecases/profile";
 import type { ScreenProps } from "./shared";
 
 function SkillWording({ skill, label, onSave }: {
@@ -42,7 +42,7 @@ function SkillWording({ skill, label, onSave }: {
   );
 }
 
-/** Story 1: review the draft, change it, and publish or unpublish. Only these buttons do either (FR-006). */
+/** Story 1: review and change the draft before continuing to skill ranking. */
 export function ExpertProfileScreen({ ctx, account }: ScreenProps) {
   const { locale, t } = useI18n();
   const [profile, setProfile] = useState<ExpertProfile | null | undefined>(undefined);
@@ -122,9 +122,9 @@ export function ExpertProfileScreen({ ctx, account }: ScreenProps) {
             {t("Unpublish my profile")}
           </button>
         ) : (
-          <button type="button" className="primary" onClick={() => void publishProfile(ctx).then(apply)}>
-            {t("Publish my profile")}
-          </button>
+          <a className="button-link" href={href("expert-skill-priority")}>
+            {t("Rank your skills")}
+          </a>
         )}
         <a className="button-link" href={href("expert-price")}>
           {t("Set my price")}

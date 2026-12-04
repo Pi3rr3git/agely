@@ -72,7 +72,50 @@ export async function removeSkill(ctx: Context, skillId: string): Promise<Result
   if (!found.ok) return found;
   if (!found.value.skills.some((s) => s.id === skillId)) return refuse("no-such-skill");
   if (found.value.skills.length === 1) return refuse("last-skill");
-  return change(ctx, (p) => ({ ...p, skills: p.skills.filter((s) => s.id !== skillId) }));
+  return change(ctx, (p) => {
+    const skills = p.skills.filter((s) => s.id !== skillId);
+    if (!p.skills.every((s) => s.priority !== undefined)) {
+      return { ...p, skills: skills.map(({ priority: _priority, ...skill }) => skill) };
+    }
+
+    const priorityById = new Map(
+      [...skills]
+        .sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0))
+        .map((skill, index) => [skill.id, index + 1]),
+    );
+    return {
+      ...p,
+      skills: skills.map((skill) => {
+        const priority = priorityById.get(skill.id);
+        return priority === undefined ? skill : { ...skill, priority };
+      }),
+    };
+  });
+}
+
+export async function confirmSkillPriority(ctx: Context, orderedSkillIds: readonly string[]): Promise<Result<ExpertProfile, NotSignedIn | "no-profile" | "invalid-skill-order">> {
+  const found = await existing(ctx);
+  if (!found.ok) return found;
+
+  const skillIds = new Set(found.value.skills.map((skill) => skill.id));
+  if (
+    orderedSkillIds.length !== skillIds.size ||
+    new Set(orderedSkillIds).size !== orderedSkillIds.length ||
+    orderedSkillIds.some((id) => !skillIds.has(id))
+  ) {
+    return refuse("invalid-skill-order");
+  }
+
+  const priorityById = new Map(orderedSkillIds.map((id, index) => [id, index + 1]));
+  const updated: ExpertProfile = {
+    ...found.value,
+    skills: found.value.skills.map((skill) => {
+      const priority = priorityById.get(skill.id);
+      return priority === undefined ? skill : { ...skill, priority };
+    }),
+  };
+  await ctx.ports.store.put("profile", updated);
+  return ok(updated);
 }
 
 /** Explicit: only the expert's own action reaches this (FR-006). */

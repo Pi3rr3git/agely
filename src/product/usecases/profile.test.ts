@@ -3,7 +3,7 @@ import { createTranslator } from "../../../site/i18n/core.js";
 import type { InterviewAnswer } from "../ports";
 import { chooseRole, signOut } from "./account";
 import { actingAccount } from "./context";
-import { confirmPrice, deleteAccount, draftProfileFromInterview, myProfile, publishProfile, removeSkill, renameSkill, suggestMyPrice, unpublishProfile } from "./profile";
+import { confirmPrice, confirmSkillPriority, deleteAccount, draftProfileFromInterview, myProfile, publishProfile, removeSkill, renameSkill, suggestMyPrice, unpublishProfile } from "./profile";
 import { type TestWorld, testWorld } from "./testing";
 
 const ANSWERS: readonly InterviewAnswer[] = [
@@ -137,6 +137,80 @@ describe("editing skills", () => {
     expect(await removeSkill(world.ctx, ids[ids.length - 1] ?? "")).toEqual({ ok: false, error: "last-skill" });
     profile = await myProfile(world.ctx);
     expect(profile.ok && profile.value?.skills.length).toBe(1);
+  });
+});
+
+describe("confirming skill priority", () => {
+  it("assigns priorities in the selected order and persists them", async () => {
+    const world = testWorld();
+    const id = await drafted(world);
+    const before = await myProfile(world.ctx);
+    if (!before.ok || before.value === null) throw new Error("no profile");
+    const ids = before.value.skills.map((skill) => skill.id);
+    const ordered = [ids[2] ?? "", ids[0] ?? "", ids[3] ?? "", ids[1] ?? ""];
+
+    const result = await confirmSkillPriority(world.ctx, ordered);
+
+    expect(result).toMatchObject({ ok: true });
+    if (!result.ok) return;
+    expect(Object.fromEntries(result.value.skills.map((skill) => [skill.id, skill.priority]))).toEqual(
+      Object.fromEntries(ordered.map((skillId, index) => [skillId, index + 1])),
+    );
+    expect(await world.ctx.ports.store.get("profile", id)).toEqual(result.value);
+    expect(await myProfile(world.ctx)).toEqual(result);
+  });
+
+  it("rejects missing, duplicate and unknown skill IDs without changing the profile", async () => {
+    const world = testWorld();
+    await drafted(world);
+    const before = await myProfile(world.ctx);
+    if (!before.ok || before.value === null) throw new Error("no profile");
+    const ids = before.value.skills.map((skill) => skill.id);
+    const first = ids[0] ?? "";
+    const invalidOrders = [
+      ids.slice(1),
+      [first, first, ...ids.slice(2)],
+      [...ids.slice(0, -1), "unknown-skill"],
+    ];
+
+    for (const order of invalidOrders) {
+      expect(await confirmSkillPriority(world.ctx, order)).toEqual({ ok: false, error: "invalid-skill-order" });
+    }
+    expect(await myProfile(world.ctx)).toEqual(before);
+  });
+
+  it("renumbers a confirmed ranking when a skill is removed", async () => {
+    const world = testWorld();
+    await drafted(world);
+    const before = await myProfile(world.ctx);
+    if (!before.ok || before.value === null) throw new Error("no profile");
+    const ids = before.value.skills.map((skill) => skill.id);
+    const ordered = [ids[2] ?? "", ids[0] ?? "", ids[3] ?? "", ids[1] ?? ""];
+    await confirmSkillPriority(world.ctx, ordered);
+
+    const result = await removeSkill(world.ctx, ids[0] ?? "");
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(Object.fromEntries(result.value.skills.map((skill) => [skill.id, skill.priority]))).toEqual({
+      [ids[1] ?? ""]: 3,
+      [ids[2] ?? ""]: 1,
+      [ids[3] ?? ""]: 2,
+    });
+  });
+
+  it("does not confirm priorities when removing a skill from an unranked profile", async () => {
+    const world = testWorld();
+    await drafted(world);
+    const before = await myProfile(world.ctx);
+    if (!before.ok || before.value === null) throw new Error("no profile");
+    const skillId = before.value.skills[0]?.id ?? "";
+
+    const result = await removeSkill(world.ctx, skillId);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.skills.every((skill) => skill.priority === undefined)).toBe(true);
   });
 });
 

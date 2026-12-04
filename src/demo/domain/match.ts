@@ -12,6 +12,24 @@ function firstName(expert: Expert): string {
   return expert.name.split(" ")[0] ?? expert.name;
 }
 
+function requestedSkillPriority(competencies: readonly Competency[]): number | null {
+  let best: number | null = null;
+  for (const competency of competencies) {
+    const priority = competency.priority;
+    if (priority === undefined || !Number.isInteger(priority) || priority <= 0) continue;
+    if (best === null || priority < best) best = priority;
+  }
+  return best;
+}
+
+function compareRequestedSkillPriority(a: Candidate, b: Candidate): number {
+  const aPriority = requestedSkillPriority(a.competencies);
+  const bPriority = requestedSkillPriority(b.competencies);
+  if (aPriority === null) return bPriority === null ? 0 : 1;
+  if (bPriority === null) return -1;
+  return aPriority - bPriority;
+}
+
 export function explainNoMatch(brief: Brief, reason: "price" | "competency", locale: Locale): string {
   const t = createTranslator(locale);
   return reason === "price"
@@ -33,7 +51,8 @@ export function explainMatch(brief: Brief, candidate: Candidate, locale: Locale)
 /**
  * FR-016–FR-018 / research R3: an expert qualifies when published with a
  * confirmed price, holding the brief's competency, with a price range that
- * overlaps the budget. Ranked by overlap width, then years of experience.
+ * overlaps the budget. Ranked by overlap width, requested competency priority, then years of
+ * experience.
  */
 export function matchBrief(brief: Brief, experts: readonly Expert[], locale: Locale = "en"): MatchResult {
   const rejected: NotMatched[] = [];
@@ -60,6 +79,7 @@ export function matchBrief(brief: Brief, experts: readonly Expert[], locale: Loc
   candidates.sort(
     (a, b) =>
       b.overlap.max - b.overlap.min - (a.overlap.max - a.overlap.min) ||
+      compareRequestedSkillPriority(a, b) ||
       b.expert.yearsExperience - a.expert.yearsExperience,
   );
 

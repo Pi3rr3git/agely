@@ -27,6 +27,8 @@ export interface Skill {
   readonly label: string;
   readonly description: string;
   readonly source: SkillSource;
+  /** 1-based position in the expert-confirmed ranking; absent until confirmed. */
+  readonly priority?: number;
 }
 
 export interface ExpertProfile {

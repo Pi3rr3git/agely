@@ -26,7 +26,7 @@ Extends the walkthrough's `Expert` shape so the existing matching rule accepts i
 | accountId | string | One profile per account |
 | headline, location | string | |
 | yearsExperience | integer | 0 or more |
-| skills | list of Skill | 1 to 5 to publish |
+| skills | list of Skill | The agent drafts 1 to 5; ranking covers every stored skill. The publish use case currently checks profile existence only. |
 | exampleProblems | list of string | |
 | priceRange | `{min, max}` whole dollars per 15 minutes, or none | Valid per `validateRange` |
 | priceConfirmed | boolean | True only through the confirm-price use case |
@@ -34,7 +34,10 @@ Extends the walkthrough's `Expert` shape so the existing matching rule accepts i
 | selfDeclared | always true | Shown on the profile (FR-005) |
 
 **Skill**: `id`, `tag` (from the catalogue), `label` (editable, not empty), `description`,
-`source` (`{kind: "interview", turn}` or `{kind: "edited"}`).
+`source` (`{kind: "interview", turn}` or `{kind: "edited"}`), and optional `priority` (the
+expert-confirmed, 1-based position; absent until a ranking is confirmed). A confirmed ranking
+assigns unique consecutive priorities across the current skill IDs. Existing profiles without
+priorities remain valid.
 
 **Matchable** means `state = published` and `priceConfirmed` and a valid `priceRange` (FR-009).
 

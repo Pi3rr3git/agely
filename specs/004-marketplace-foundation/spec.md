@@ -46,8 +46,9 @@ the expert accepts or declines. No agent and no automatic process takes any of t
 ### User Story 1 - An expert's profile is kept (Priority: P1)
 
 Ruth, 71, a retired hospital pharmacist, opens Agely and signs in without filling in a form. She
-talks to the onboarding agent, reviews the profile it drafts, changes one skill, publishes it, and
-confirms a price range. She closes Agely. The next day she opens it again, signs in, and her
+talks to the onboarding agent, reviews the profile it drafts, changes one skill, ranks and saves
+her skills, explicitly publishes her profile, and confirms a price range. She closes Agely. The
+next day she opens it again, signs in, and her
 published profile and price are there exactly as she left them. She unpublishes it while she is
 on holiday and publishes it again when she is back.
 
@@ -64,14 +65,16 @@ start a new one as the same person, and find the same profile, price and publish
    With the sign-in stand-in, the code is shown on screen and labelled as a stand-in.
 2. **Given** a signed-in expert with no profile, **When** they finish the interview, **Then** a
    draft profile is saved to their account and marked as not published.
-3. **Given** a draft profile, **When** the expert edits a skill and publishes, **Then** the
-   profile is saved as published and shows that its credentials are self-declared.
-4. **Given** a published expert, **When** they sign in again later, **Then** their profile, price
+3. **Given** a draft profile, **When** the expert edits skills and saves their priority order,
+   **Then** the ordered priorities are stored and the profile remains a draft.
+4. **Given** a draft profile with a saved skill ranking, **When** the expert explicitly publishes,
+   **Then** the profile is saved as published and shows that its credentials are self-declared.
+5. **Given** a published expert, **When** they sign in again later, **Then** their profile, price
    range and published state are unchanged. (Across devices once real storage is connected; on
    the same device with the stand-in.)
-5. **Given** a published expert, **When** they unpublish, **Then** they stop appearing in matches
+6. **Given** a published expert, **When** they unpublish, **Then** they stop appearing in matches
    until they publish again, and nothing else about their profile is lost.
-6. **Given** two different experts, **When** one is signed in, **Then** they can see and change
+7. **Given** two different experts, **When** one is signed in, **Then** they can see and change
    only their own profile and price.
 
 ---
@@ -228,10 +231,12 @@ stand-ins active, find a visible label on each screen that depends on one.
 
 **Stored profiles, prices and briefs**
 
-- **FR-005**: An expert's profile, including each skill and where it came from, MUST be stored
-  with a state of draft or published, and MUST show its credentials as self-declared.
-- **FR-006**: Publishing and unpublishing a profile, and confirming a price range, MUST each be an
-  explicit action by the expert. No agent or automatic process may perform them.
+- **FR-005**: An expert's profile, including each skill, its source, and its optional expert-
+  confirmed priority, MUST be stored with a state of draft or published, and MUST show its
+  credentials as self-declared. Profiles without priorities remain valid.
+- **FR-006**: Confirming a skill ranking, publishing or unpublishing a profile, and confirming a
+  price range MUST each be an explicit action by the expert. No agent or automatic process may
+  perform them.
 - **FR-007**: A buyer's brief (problem, skill needed, session length in 15-minute units, budget
   range) MUST be stored with a state of draft or confirmed, and confirming it MUST be an explicit
   action by the buyer.

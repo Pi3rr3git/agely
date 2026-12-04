@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Locale, Translator } from "../../../site/i18n/core.js";
-import { formatRange } from "../../demo/domain/price";
-import type { NotMatched } from "../../demo/domain/types";
+import { formatRange, overlap } from "../../demo/domain/price";
+import type { Competency, MatchResult, NotMatched } from "../../demo/domain/types";
 import { useI18n } from "../../i18n";
 import type { Brief } from "../model/types";
 import { href } from "../routes";
@@ -9,12 +9,38 @@ import { myCurrentBrief } from "../usecases/brief";
 import { type MatchView, localizeStoredMatch, myMatch, runMatch } from "../usecases/match";
 import type { ScreenProps } from "./shared";
 
-function whyNot(other: NotMatched, locale: Locale, t: Translator): string {
+type SelectedMatch = Extract<MatchResult, { readonly kind: "match" }>;
+
+function priorityForSkill(competencies: readonly Competency[], skillTag: string): number | null {
+  let best: number | null = null;
+  for (const competency of competencies) {
+    const priority = competency.priority;
+    if (competency.tag !== skillTag || priority === undefined || !Number.isInteger(priority) || priority <= 0) continue;
+    if (best === null || priority < best) best = priority;
+  }
+  return best;
+}
+
+function whyNot(other: NotMatched, locale: Locale, t: Translator, brief: Brief, selected: SelectedMatch | null): string {
   if (other.reason === "competency") return t("Doesn't list the skill you need.");
   if (other.reason === "price") {
     return other.expert.priceRange === null
       ? t("Charges a price per 15 minutes, which is outside your budget.")
       : t("Charges {0} per 15 minutes, which is outside your budget.", formatRange(other.expert.priceRange, locale));
+  }
+  if (other.reason === "ranked" && selected !== null && other.expert.priceRange !== null) {
+    const candidateOverlap = overlap(other.expert.priceRange, brief.budget);
+    const candidatePriority = priorityForSkill(other.expert.competencies, brief.skillTag);
+    const selectedPriority = priorityForSkill(selected.matchedCompetencies, brief.skillTag);
+    if (
+      candidateOverlap !== null &&
+      candidateOverlap.max - candidateOverlap.min === selected.overlap.max - selected.overlap.min &&
+      candidatePriority !== null &&
+      selectedPriority !== null &&
+      candidatePriority > selectedPriority
+    ) {
+      return t("Also a good fit, but this skill is less central to their expertise.");
+    }
   }
   return t("Also a fit, but with a narrower price overlap or less experience.");
 }
@@ -62,6 +88,7 @@ export function BuyerMatchScreen({ ctx }: ScreenProps) {
   if (view === null) return <p className="lead">{t("Looking for a match…")}</p>;
 
   const result = localizeStoredMatch(view.match.result, brief, locale);
+  const selected = result.kind === "match" ? result : null;
   const links = (
     <div className="actions">
       <button type="button" className="secondary" onClick={() => void rematch(brief.id)}>
@@ -94,7 +121,7 @@ export function BuyerMatchScreen({ ctx }: ScreenProps) {
       <ul className="plain-list">
         {result.others.map((other) => (
           <li key={other.expert.id}>
-            <strong>{t("{0}:", other.expert.name)}</strong> {whyNot(other, locale, t)}
+            <strong>{t("{0}:", other.expert.name)}</strong> {whyNot(other, locale, t, brief, selected)}
           </li>
         ))}
       </ul>

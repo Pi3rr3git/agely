@@ -66,11 +66,29 @@ test("an expert is interviewed, edits and publishes a profile, sets a price, and
   await page.locator(".competency").nth(3).getByRole("button", { name: /^Remove/ }).click();
   await expect(page.locator(".competency")).toHaveCount(3);
 
+  await page.getByRole("link", { name: "Rank your skills" }).click();
+  await expect(page).toHaveURL(/#\/app\/expert\/skill-priority$/);
+  await expect(page.locator(".competency")).toHaveCount(3);
+  await productAudit(page, "skill priority");
+  await page.getByRole("button", { name: "Save ranking" }).click();
+  await expect(page.getByRole("status")).toContainText("Skill ranking saved.");
+  await page.reload();
+  await expect(page).toHaveURL(/#\/app\/expert\/skill-priority$/);
+  await expect(page.getByRole("button", { name: "Publish my profile" })).toBeVisible();
+  await page.getByRole("button", { name: "Back to my profile" }).click();
+  await expect(page).toHaveURL(/#\/app\/expert\/profile$/);
+  await expect(page.getByText("Draft: not published")).toBeVisible();
+
+  await page.getByRole("link", { name: "Rank your skills" }).click();
+  await expect(page).toHaveURL(/#\/app\/expert\/skill-priority$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/app\/expert\/profile$/);
+  await page.goForward();
+  await expect(page).toHaveURL(/#\/app\/expert\/skill-priority$/);
   await page.getByRole("button", { name: "Publish my profile" }).click();
-  await expect(page.getByText("Published", { exact: true })).toBeVisible();
 
   // Price.
-  await page.getByRole("link", { name: "Set my price" }).click();
+  await expect(page).toHaveURL(/#\/app\/expert\/price$/);
   await expect(page).toHaveURL(/#\/app\/expert\/price$/);
   await expect(page.getByText("Not confirmed yet")).toBeVisible();
   await expect(page.locator(".stand-in").getByText(/Stand-in agent/)).toBeVisible();
@@ -99,8 +117,10 @@ test("an expert is interviewed, edits and publishes a profile, sets a price, and
   await page.getByRole("button", { name: "Unpublish my profile" }).click();
   await expect(page.getByText("Draft: not published")).toBeVisible();
   await expect(page.locator(".competency")).toHaveCount(3);
+  await page.getByRole("link", { name: "Rank your skills" }).click();
+  await expect(page).toHaveURL(/#\/app\/expert\/skill-priority$/);
   await page.getByRole("button", { name: "Publish my profile" }).click();
-  await expect(page.getByText("Published", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/#\/app\/expert\/price$/);
 });
 
 test("an interview that names no skill asks for more instead of inventing one", async ({ page }) => {
@@ -188,6 +208,8 @@ test("one expert cannot see another's profile, and a deleted account is gone", a
   await productSignIn(page, "ruth@example.com");
   await page.getByRole("button", { name: "Continue as an expert" }).click();
   await interview(page, "Ruth Adeyemi");
+  await page.getByRole("link", { name: "Rank your skills" }).click();
+  await page.getByRole("button", { name: "Save ranking" }).click();
   await page.getByRole("button", { name: "Publish my profile" }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
 

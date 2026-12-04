@@ -14,6 +14,7 @@ import { ExpertInboxScreen } from "./screens/ExpertInboxScreen";
 import { ExpertInterviewScreen } from "./screens/ExpertInterviewScreen";
 import { ExpertPriceScreen } from "./screens/ExpertPriceScreen";
 import { ExpertProfileScreen } from "./screens/ExpertProfileScreen";
+import { ExpertSkillPriorityScreen } from "./screens/ExpertSkillPriorityScreen";
 import { HomeScreen } from "./screens/HomeScreen";
 import { SessionScreen } from "./screens/SessionScreen";
 import { SignInScreen } from "./screens/SignInScreen";
@@ -26,6 +27,7 @@ const SCREENS: Record<Exclude<RouteName, "sign-in">, ComponentType<ScreenProps>>
   account: AccountScreen,
   "expert-interview": ExpertInterviewScreen,
   "expert-profile": ExpertProfileScreen,
+  "expert-skill-priority": ExpertSkillPriorityScreen,
   "expert-price": ExpertPriceScreen,
   "buyer-brief": BuyerBriefScreen,
   "buyer-brief-new": BuyerBriefScreen,

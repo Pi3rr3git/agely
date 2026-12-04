@@ -17,6 +17,7 @@ const DEPENDS_ON: Record<RouteName, readonly Service[]> = {
   account: [],
   "expert-interview": ["agent"],
   "expert-profile": [],
+  "expert-skill-priority": [],
   "expert-price": ["agent"],
   "expert-inbox": ["payments"],
   "expert-earnings": ["payments"],
@@ -133,6 +134,8 @@ test("every product page is honest about its stand-ins and meets the Older Adult
   await check(page, "expert-interview");
   await open(page, "#/app/expert/profile");
   await check(page, "expert-profile");
+  await open(page, "#/app/expert/skill-priority");
+  await check(page, "expert-skill-priority");
   await open(page, "#/app/expert/price");
   await check(page, "expert-price");
   await open(page, "#/app/expert/inbox");

@@ -227,6 +227,33 @@ describe("matching a brief against stored experts", () => {
   it("chooses the expert who has the skill and whose price overlaps, and says why the others were not chosen", async () => {
     const world = testWorld();
     await threeExperts(world);
+    const ruth = await world.ctx.ports.store.get("profile", "ruth");
+    const lin = await world.ctx.ports.store.get("profile", "lin");
+    if (ruth === null || lin === null) throw new Error("expected seeded profiles");
+    const linRequestedSkill = lin.skills.find((skill) => skill.tag === "contract-manufacturing");
+    if (linRequestedSkill === undefined) throw new Error("expected Lin's requested skill");
+    await world.ctx.ports.store.put("profile", {
+      ...ruth,
+      skills: ruth.skills.map((skill) => ({
+        ...skill,
+        priority: skill.tag === "contract-manufacturing" ? 1 : 2,
+      })),
+    });
+    await world.ctx.ports.store.put("profile", {
+      ...lin,
+      priceRange: { min: 60, max: 90 },
+      skills: [
+        { ...linRequestedSkill, priority: 2 },
+        {
+          id: "lin-s1",
+          tag: "supplier-negotiation",
+          label: "supplier-negotiation",
+          description: "",
+          source: { kind: "interview", turn: 2 },
+          priority: 1,
+        },
+      ],
+    });
     await buyer(world);
     const id = await confirmedBrief(world);
     const result = await runMatch(world.ctx, id);
@@ -237,11 +264,49 @@ describe("matching a brief against stored experts", () => {
     expect(match.expert).toMatchObject({ id: "ruth", name: "Ruth Adeyemi" });
     expect(match.overlap).toEqual({ min: 60, max: 90 });
     expect(match.explanation.join(" ")).toContain("Ruth");
+    const linRunnerUp = match.others.find((other) => other.expert.id === "lin");
+    expect(linRunnerUp?.reason).toBe("ranked");
+    expect(match.expert.yearsExperience).toBeLessThan(linRunnerUp?.expert.yearsExperience ?? 0);
+    expect(match.expert.competencies.map(({ tag, priority }) => [tag, priority])).toEqual([
+      ["contract-manufacturing", 1],
+      ["supplier-negotiation", 2],
+    ]);
+    expect(linRunnerUp?.expert.competencies.map(({ tag, priority }) => [tag, priority])).toEqual([
+      ["contract-manufacturing", 2],
+      ["supplier-negotiation", 1],
+    ]);
     expect(match.others.map((o) => [o.expert.id, o.reason]).sort()).toEqual([
       ["harold", "competency"],
-      ["lin", "price"],
+      ["lin", "ranked"],
     ]);
     expect(await myMatch(world.ctx, id)).toEqual(result);
+  });
+
+  it("passes each persisted skill priority through and leaves unranked skills without one", async () => {
+    const world = testWorld();
+    const skills: ExpertProfile["skills"] = [
+      { id: "ranked-python", tag: "hospital-operations", label: "Python", description: "", source: { kind: "interview", turn: 1 }, priority: 1 },
+      { id: "ranked-azure", tag: "supplier-negotiation", label: "Azure", description: "", source: { kind: "interview", turn: 2 }, priority: 2 },
+      { id: "ranked-ml", tag: "contract-manufacturing", label: "Machine Learning", description: "", source: { kind: "interview", turn: 3 }, priority: 3 },
+      { id: "unranked-data", tag: "supplier-audits", label: "Data Engineering", description: "", source: { kind: "interview", turn: 4 } },
+    ];
+    await seedExpert(world, "ranked", "Ranked Expert", { tags: [], skills, yearsExperience: 4 });
+    await buyer(world);
+
+    const result = await runMatch(world.ctx, await confirmedBrief(world));
+
+    if (!result.ok || result.value.match.result.kind !== "match") throw new Error("expected a match");
+    const expert = result.value.match.result.expert;
+    expect(expert.competencies.map(({ id, priority }) => [id, priority])).toEqual([
+      ["ranked-python", 1],
+      ["ranked-azure", 2],
+      ["ranked-ml", 3],
+      ["unranked-data", undefined],
+    ]);
+    expect("priority" in (expert.competencies[3] ?? {})).toBe(false);
+    expect(result.value.match.result.matchedCompetencies).toMatchObject([
+      { id: "ranked-ml", tag: "contract-manufacturing", priority: 3 },
+    ]);
   });
 
   it("renders old stored match explanations in the current language without rewriting the stored result", async () => {

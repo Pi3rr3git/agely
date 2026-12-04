@@ -30,6 +30,8 @@ export interface Competency {
   /** Editable by the expert; must be non-empty after trim. */
   readonly label: string;
   readonly description: string;
+  /** 1-based position in the expert-confirmed ranking; absent until confirmed. */
+  readonly priority?: number;
   readonly source: CompetencySource;
 }
 

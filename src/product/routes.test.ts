@@ -17,6 +17,7 @@ describe("product routes", () => {
     expect(href("sign-in")).toBe(PRODUCT_HASH);
     expect(href("home")).toBe("#/app/home");
     expect(href("account")).toBe("#/app/account");
+    expect(href("expert-skill-priority")).toBe("#/app/expert/skill-priority");
   });
 
   it("sends someone who is not signed in to sign-in, whatever they asked for", () => {
@@ -54,7 +55,7 @@ describe("product routes", () => {
   });
 
   it("opens the expert's pages only for someone acting as an expert", () => {
-    for (const [path, name] of [["/expert/interview", "expert-interview"], ["/expert/profile", "expert-profile"], ["/expert/price", "expert-price"]] as const) {
+    for (const [path, name] of [["/expert/interview", "expert-interview"], ["/expert/profile", "expert-profile"], ["/expert/skill-priority", "expert-skill-priority"], ["/expert/price", "expert-price"]] as const) {
       expect(resolve(`#/app${path}`, account(["expert"], "expert"))).toMatchObject({ name, href: `#/app${path}` });
       expect(resolve(`#/app${path}`, account(["expert", "buyer"], "buyer"))).toMatchObject({ name: "home" });
       expect(resolve(`#/app${path}`, null)).toMatchObject({ name: "sign-in" });

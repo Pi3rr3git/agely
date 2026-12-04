@@ -13,7 +13,7 @@ export function isProductRoute(hash: string): boolean {
 /** Who may open a page: anyone signed in, or only someone acting in a role. */
 type Access = "signed-in" | Role;
 
-export type RouteName = "sign-in" | "home" | "account" | "expert-interview" | "expert-profile" | "expert-price" | "buyer-brief" | "buyer-brief-new" | "buyer-match" | "buyer-proposal" | "expert-inbox" | "expert-earnings" | "session";
+export type RouteName = "sign-in" | "home" | "account" | "expert-interview" | "expert-profile" | "expert-skill-priority" | "expert-price" | "buyer-brief" | "buyer-brief-new" | "buyer-match" | "buyer-proposal" | "expert-inbox" | "expert-earnings" | "session";
 
 const ROUTES: Readonly<Record<RouteName, { readonly path: string; readonly access: Access | null }>> = {
   "sign-in": { path: "", access: null },
@@ -21,6 +21,7 @@ const ROUTES: Readonly<Record<RouteName, { readonly path: string; readonly acces
   account: { path: "/account", access: "signed-in" },
   "expert-interview": { path: "/expert/interview", access: "expert" },
   "expert-profile": { path: "/expert/profile", access: "expert" },
+  "expert-skill-priority": { path: "/expert/skill-priority", access: "expert" },
   "expert-price": { path: "/expert/price", access: "expert" },
   "buyer-brief": { path: "/buyer/brief", access: "buyer" },
   "buyer-brief-new": { path: "/buyer/brief/new", access: "buyer" },
